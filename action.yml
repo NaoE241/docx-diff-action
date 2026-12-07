@@ -1,0 +1,34 @@
+name: "docx diff"
+description: "Show readable diffs of Word (.docx) files changed in a pull request, as a PR comment. No local setup needed."
+author: "NaoE241"
+branding:
+  icon: "file-text"
+  color: "blue"
+
+inputs:
+  github-token:
+    description: "Token used to read files and post the comment."
+    required: false
+    default: ${{ github.token }}
+  pattern:
+    description: "Glob pattern(s) of files to diff, comma separated."
+    required: false
+    default: "**/*.docx"
+  context-lines:
+    description: "Number of unchanged lines shown around each change."
+    required: false
+    default: "3"
+  comment:
+    description: "Post (or update) a PR comment. If false, only the job summary is written."
+    required: false
+    default: "true"
+
+outputs:
+  changed-files:
+    description: "Number of .docx files whose text changed."
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+  env:
+    INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
