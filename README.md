@@ -1,4 +1,4 @@
-# docx diff
+# Word DOCX PR Diff
 
 Readable diffs of Word (`.docx`) files in your pull requests — **no local setup, no Git config**.
 

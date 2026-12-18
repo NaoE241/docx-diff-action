@@ -1,4 +1,4 @@
-name: "docx diff"
+name: "Word DOCX PR Diff"
 description: "Show readable diffs of Word (.docx) files changed in a pull request, as a PR comment. No local setup needed."
 author: "NaoE241"
 branding:
