@@ -1,0 +1,14 @@
+name: self test
+# Runs this action from the current branch on every PR in this repository.
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
